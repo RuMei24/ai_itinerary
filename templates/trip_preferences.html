@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Preferences — {{ trip.title }}{% endblock %}
+{% block content %}
+  <h1 class="h4 mb-3">Preferences for {{ trip.title }}</h1>
+  <form method="POST" class="vstack gap-3">
+    {{ form.hidden_tag() }}
+
+    <div>
+      <label class="form-label">{{ form.budget.label }}</label>
+      {{ form.budget(class="form-control", placeholder="e.g., 1500") }}
+    </div>
+
+    <div>
+      <label class="form-label">{{ form.attractions.label }}</label>
+      {{ form.attractions(class="form-control", rows="3",
+         placeholder="Write your list. e.g.\n- Palace\n- Mount Fuji") }}
+    </div>
+
+    <div>
+      <label class="form-label">{{ form.shops.label }}</label>
+      {{ form.shops(class="form-control", rows="3",
+         placeholder="Write your list. e.g.\n- Uniqlo\n- ABC MART") }}
+    </div>
+
+    <div>
+      <label class="form-label">{{ form.beauty.label }}</label>
+      {{ form.beauty(class="form-control", rows="3",
+         placeholder="Write your list. e.g.\n- Spa day\n- Skincare clinic") }}
+    </div>
+
+    <div>
+      <label class="form-label">{{ form.food.label }}</label>
+      {{ form.beauty(class="form-control", rows="3",
+         placeholder="Write your list. e.g.\n- Ramen\n- Vegetarian-friendly") }}
+    </div>
+
+    <div>
+      <label class="form-label">{{ form.additional_notes.label }}</label>
+      {{ form.additional_notes(class="form-control", rows="3",
+         placeholder="Anything else to consider…") }}
+    </div>
+
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Create Trip{% endblock %}
+{% block content %}
+  <h1 class="h4 mb-3">Create Trip</h1>
+  <form method="post" class="vstack gap-3">
+    {{ form.hidden_tag() }}
+    <div>
+      <label class="form-label">Trip Title</label>
+      {{ form.title(class="form-control", placeholder="Spring getaway / Graduation trip") }}
+    </div>
+
+    <div>
+      <label class="form-label">Destination</label>
+      {{ form.destination(class="form-control", placeholder="Seoul / Tokyo / Paris") }}
+    </div>
+
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <label class="form-label">Days</label>
+        {{ form.num_days(class="form-control") }}
+      </div>
+
+      <div class="col-sm-6">
+        <label class="form-label">People</label>
+        {{ form.num_people(class="form-control") }}
+      </div>
+    </div>
+    
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+{% endblock %}

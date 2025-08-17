@@ -1,0 +1,101 @@
+.container .row .col-md-8.col-lg-6:has(.trip-details-root){
+  flex: 0 0 100%;
+  max-width: 950px;      
+}
+
+.trip-details-root .section-card{
+  background:#fff;
+  border:1px solid #e7eef9;
+  border-radius:14px;
+  padding:16px 18px;
+}
+
+.trip-details-root .label{
+  display:inline-block;
+  font-size:.8rem; font-weight:600;
+  color:#0d6efd; background:#eef6ff;
+  padding:.35rem .65rem; border-radius:999px;
+}
+
+.trip-details-root h2{ 
+  font-weight:800; 
+  margin-bottom:.4rem; 
+}
+
+.trip-details-root .meta{ 
+  color:#212929; 
+}
+
+.meta{
+  display:grid;
+  gap:4px;
+}
+
+.meta span{
+  display:block;
+  margin:.15rem 0;
+}
+
+.status-wrap .status-track{
+  width: clamp(140px, 28vw, 240px);
+  height: 8px;
+  border-radius: 999px;
+  background:#eef2ff;
+}
+
+.status-wrap .status-track .progress-bar{
+  height:100%;
+  border-radius:999px;
+  background:#0d6efd;  
+}
+
+.invite-row{
+  display:flex;
+  gap:.5rem;
+  align-items:stretch;     
+  flex-wrap:wrap;           
+}
+
+.invite-link{
+  flex:1 1 auto;
+  display:block;
+  width:100%;
+  padding:.6rem .75rem;
+  border:1px solid #e6e6f0;
+  border-radius:.5rem;
+  background:#fbfdff;
+  color:#0d6efd;            
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size:.9rem; line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+
+.generatebtn{ 
+  padding:15px 0; 
+}
+
+.td-back-link{
+  color:#626262;
+  text-decoration:underline;
+  font-weight:400;
+}
+
+.td-back-link:hover, .td-back-link:focus{
+  color:#000;
+  text-decoration:underline;
+}
+
+.table thead th{ 
+  color:#4b5563; 
+  font-weight:700; 
+}
+
+.badge{ 
+  font-weight:600;
+ }
+
+.td-card.td-card--soft{ 
+  border:0; box-shadow:none; 
+}

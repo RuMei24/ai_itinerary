@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+  <div class="section-head">
+    <h1 class="h4 mb-0">My Trips</h1>
+    <a href="{{ url_for('trip_create') }}" class="btn btn-primary">Create Trip</a>
+  </div>
+
+  {% if trips %}
+    <div class="trip-list">
+      {% for t in trips %}
+        <div class="trip-row">
+          <div class="left">
+            <div class="title-line">
+              <span class="title">{{ t.title }}</span>
+              <span class="sep">·</span>
+              <span class="dest">{{ t.destination }}</span>
+            </div>
+            <div class="meta">
+              <span class="pill">Days {{ t.num_days }}</span>
+              <span class="pill">People {{ t.num_people }}</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-outline-primary btn-sm"
+               href="{{ url_for('trip_detail', code=t.trip_code) }}">Open</a>
+
+            {% if t.user_id == current_user.id %}
+              <form method="post"
+                    action="{{ url_for('trip_delete', code=t.trip_code) }}"
+                    onsubmit="return confirm('Delete this trip? This cannot be undone.');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No trips yet. Create your first one!</p>
+  {% endif %}
+
+  {% if invited_trips %}
+    <hr class="my-4">
+    <h2 class="h6 mb-2">Invited Trips</h2>
+
+    <div class="trip-list">
+      {% for t in invited_trips %}
+        <div class="trip-row">
+          <div class="left">
+            <div class="title-line">
+              <span class="title">{{ t.title }}</span>
+              <span class="sep">·</span>
+              <span class="dest">{{ t.destination }}</span>
+            </div>
+            <div class="meta">
+              <span class="pill">Days {{ t.num_days }}</span>
+              <span class="pill">People {{ t.num_people }}</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-outline-primary btn-sm"
+               href="{{ url_for('trip_detail', code=t.trip_code) }}">Open</a>
+            <a class="btn btn-outline-secondary btn-sm"
+               href="{{ url_for('trip_preferences', code=t.trip_code) }}">My preferences</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

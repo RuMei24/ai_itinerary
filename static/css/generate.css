@@ -1,0 +1,154 @@
+.container.py-5 > .row.justify-content-center > .col-md-8.col-lg-6 > .card{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.container.py-5 > .row.justify-content-center > .col-md-8.col-lg-6 > .card > .card-body{
+  padding: 0 !important;
+  background: transparent !important;
+}
+.itinerary-card{
+  background: #fff;
+  border-radius:16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  padding: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.itinerary-card h2{
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.meta-line{
+  color: #5b6b7a;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.itinerary-box{
+  border: 1px solid #e6eef8;
+  border-radius: 12px;
+  padding: 18px;
+  background: #fbfdff;
+  max-width: 100%;
+  overflow-wrap: anywhere;    
+  word-break: break-word;
+}
+
+.itinerary-box.day{ 
+  margin-bottom: 1.25rem; 
+}
+
+.itinerary-box.day h3{
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 .5rem 0;
+}
+
+.itinerary-box ul{ 
+  padding-left: 1.1rem;
+  margin-bottom: .5rem; 
+}
+
+.itinerary-box li{ 
+  margin: .25rem 0; 
+  line-height: 1.4; 
+}
+
+  
+.itinerary-box.tips h3{
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: .75rem;
+}
+
+.btn-custom{
+  display: inline-block;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 10px;
+  padding: .5rem .9rem;
+  text-decoration: none;
+}
+
+.btn-custom:hover{ 
+  filter: brightness(0.95); 
+  color: #fff; 
+}
+
+.itinerary-box h1{
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem); 
+  line-height: 1.25;
+  margin-bottom: .6rem;
+  font-weight: 700;
+  }
+
+.itinerary-box h2{
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.25;
+  margin-bottom: .5rem;
+  font-weight: 700;
+}
+
+.itinerary-shell{
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.itinerary-box .day{
+  margin-bottom: 1.25rem; 
+}
+
+.itinerary-box .day h3{ 
+  font-weight:700; 
+  font-size:1.05rem; 
+  margin:0 0 .5rem 0; 
+}
+
+.itinerary-box ul{ 
+  padding-left:1.1rem; 
+  margin-bottom:.5rem; 
+}
+
+.itinerary-box li{ 
+  margin:.25rem 0; 
+  line-height:1.45; 
+}
+
+.itinerary-box .tips h3{ 
+  font-weight:700; 
+  font-size:1.0rem; 
+  margin-top:.75rem; 
+}
+
+.container.py-5 > .row.justify-content-center > .col-md-8.col-lg-6{
+  flex: 0 0 100% !important;      
+  max-width: 1120px !important;   
+}
+
+@media (min-width: 1400px){
+.container.py-5 > .row.justify-content-center > .col-md-8.col-lg-6{
+   max-width: 1240px !important;
+  }
+}
+    
+.container.py-5 > .row.justify-content-center > .col-md-8.col-lg-6 > .card{
+  border: none; 
+  box-shadow: none;
+}
+
+.container.py-5 > .row.justify-content-center > .col-md-8.col-lg-6 > .card > .card-body{
+  padding: 0;
+}
+
+.itinerary-card{ 
+  max-width: 1120px; 
+  margin: 0 auto; 
+}
+  
+  

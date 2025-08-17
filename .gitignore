@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Virtual env
+venv/
+.env/                 # keep secrets local, out of git
+
+# OS / IDE
+.DS_Store
+.vscode/
+
+# Local DB
+*.db
+*.sqlite
+instance/
+
+# Tests
+.pytest_cache/
+
+.env
+*.db
+instance/

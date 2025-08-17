@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Generated Itinerary{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/generate.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="itinerary-shell">
+  {% if used_ai %}
+    <span class="badge text-bg-primary mb-2">AI-generated</span>
+  {% else %}
+    <span class="badge text-bg-secondary mb-2">Fallback</span>
+    {% if ai_error %}
+      <div class="alert alert-warning mt-2">{{ ai_error }}</div>
+    {% endif %}
+  {% endif %}
+</div>
+
+  <div class="itinerary-card mt-2">
+    <h2 class="mb-2">Itinerary for Trip: {{ trip.title }} 🎒</h2>
+    <p class="text-muted mb-3">
+      <strong>Destination:</strong> {{ trip.destination }} &nbsp;|&nbsp;
+      <strong>Days:</strong> {{ trip.num_days }} &nbsp;|&nbsp;
+      <strong>People:</strong> {{ trip.num_people }}
+    </p>
+
+    {% if message %}
+      <div class="alert alert-info my-3">{{ message }}</div>
+    {% elif itinerary %}
+      <div class="itinerary-box">
+        {{ itinerary|safe }}
+      </div>
+    {% else %}
+      <div class="alert alert-warning my-3">No itinerary was generated yet.</div>
+    {% endif %}
+
+    {% if request.args.get('pending') %}
+        <div class="alert alert-info my-3 d-flex align-items-center gap-2">
+          <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+          <span>Regenerating… this page will refresh when ready.</span>
+        </div>
+       <script>
+        (function poll(){
+          const since = encodeURIComponent("{{ version or '' }}");
+          const url = "{{ url_for('itinerary_status', code=trip.trip_code) }}" + "?since=" + since;
+          fetch(url, { headers: { 'Accept':'application/json', 'Cache-Control':'no-cache' }})
+            .then(r => r.json())
+            .then(d => {
+              if (d.status === 'ready') {
+                const u = new URL(window.location.href);
+                u.searchParams.delete('pending'); 
+                window.location.replace(u.toString()); 
+              } else {
+                setTimeout(poll, 1200);
+              }
+            })
+            .catch(() => setTimeout(poll, 1500));
+        })();
+       </script>
+    {% endif %}
+
+    <div class="d-flex flex-wrap align-items-end gap-2 mt-4">
+      <a href="{{ url_for('trip_join', code=trip.trip_code) }}" class="text-decoration-underline text-dark">
+        ← Back to Trip
+      </a>
+      <div class="ms-auto d-flex gap-2"></div>
+      <form method="post" action="{{ url_for('generate_itinerary', code=trip.trip_code) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="regenerate" value="1"> 
+      <button class="btn btn-outline-primary" type="submit">
+        {% if itinerary %}Regenerate{% else %}Generate{% endif %}
+      </button>
+    </form>
+      {% if itinerary %}
+        <button class="btn btn-outline-secondary" type="button" onclick="window.print()">Print / Save PDF</button>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

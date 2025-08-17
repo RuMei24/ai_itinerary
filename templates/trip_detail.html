@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Trip Details{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/detail.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="trip-details-root">
+  <div class="d-flex align-items-center justify-content-between mb-2" >
+    <div>
+      <span class="label mb-1">Trip</span>
+      <h2 class="mb-0" style="padding-bottom:6px; padding-top:15px; font-weight: 700; font-size: 30px;">{{ trip.title }}</h2>
+
+      <div class="meta">
+        <span><strong>Destination:</strong> {{ trip.destination }}</span>
+        <span><strong>Days:</strong> {{ trip.num_days }}</span>
+        <span><strong>People:</strong> {{ trip.num_people }}</span>
+      </div>
+    </div>
+
+    <div class="status-wrap text-end">
+      {% set ready = received >= trip.num_people %}
+      {% set pct = (received * 100) // (trip.num_people or 1) %}
+      <div class="small mb-1">
+        <strong>Status:</strong>
+        {% if ready %}
+          <span class="text-success">All preferences in</span>
+        {% else %}
+          <span class="text-muted">{{ received }}/{{ trip.num_people }} submitted</span>
+        {% endif %}
+      </div>
+      <div class="progress status-track">
+        <div class="progress-bar" role="progressbar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+  <div class="fw-semibold">Invite friends to join this trip</div>
+
+  <div class="invite-row mt-2">
+    <div id="inviteLink" class="invite-link">
+      {{ url_for('trip_join',
+                 code=trip.trip_code,
+                 next=url_for('trip_preferences', code=trip.trip_code),
+                 _external=True) }}
+    </div>
+    <button class="btn btn-sm btn-outline-secondary"
+            type="button" onclick="copyInvite()">Copy</button>
+  </div>
+</div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="{{ url_for('trip_preferences', code=trip.trip_code) }}" class="btn btn-primary">
+      {% if my_pref_submitted %}Edit my preferences{% else %}Add my preferences{% endif %}
+    </a>
+
+    {% if ready %}
+      {% if itinerary_exists %}
+        <a class="btn btn-success" href="{{ url_for('view_itinerary', code=trip.trip_code) }}">
+          View Itinerary
+        </a>
+      {% else %}
+        <form method="post" action="{{ url_for('generate_itinerary', code=trip.trip_code) }}" class="d-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-success" type="submit">Generate Itinerary</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <button class="btn btn-success" disabled>Generate Itinerary - Waiting for all preference...</button>
+    {% endif %}
+  </div>
+
+  <a href="{{ url_for('dashboard') }}" class="text-decoration-underline text-dark">← Back to Dashboard</a>
+</div>
+
+<script>
+  function copyInvite() {
+    const el = document.getElementById('inviteLink');
+    const text = el.textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Invite link copied!');
+    }).catch(() => {
+      const r = document.createRange(); r.selectNode(el);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); alert('Invite link copied!'); } catch(e) {}
+      s.removeAllRanges();
+    });
+  }
+</script>
+{% endblock %}

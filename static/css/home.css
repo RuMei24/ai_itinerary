@@ -1,0 +1,68 @@
+.hero{
+  background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+}
+
+.hero h1{
+  font-weight: 800;
+  letter-spacing: .2px;
+  margin-bottom: .5rem;
+}
+
+.hero p.lead{
+  color: #4b5563; 
+}
+
+.how-steps .step{
+  display: flex; 
+  gap: 12px; 
+  align-items: flex-start;
+  padding: 14px; 
+  border: 1px solid #e7eef9; 
+  border-radius: 12px;
+  background: #fff;
+}
+
+.how-steps .num{
+  width: 34px; 
+  height: 34px; 
+  border-radius: 50%;
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center;
+  font-weight: 700; 
+  background: #0d6efd; 
+  color: #fff; flex: 0 0 34px;
+}
+
+.how-steps h6{ 
+  margin: 0 0 4px 0; 
+}
+
+.how-steps p{
+  margin: 0; 
+  color: #64748b;
+}
+
+.chip{
+  display:inline-flex; 
+  align-items:center; 
+  gap:8px;
+  padding: 8px 12px;
+  border-radius: 999px; 
+  background:#eef2ff;
+  color:#374151; 
+  font-weight:600; 
+  font-size:.9rem;
+}
+
+.chip svg{ 
+  width:18px; 
+  height:18px; 
+}
+
+.cta-group .btn{ 
+  padding:.6rem 1rem; 
+}
