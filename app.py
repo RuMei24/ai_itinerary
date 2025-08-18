@@ -16,12 +16,19 @@ from dotenv import load_dotenv
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from flask import jsonify, make_response
+import os
+from openai import OpenAI
+client = OpenAI()
 
 load_dotenv()
-import os
 
-uri = os.getenv("DATABASE_URL", "sqlite:///ai_itinerary.db")
-# Render gives postgres://; SQLAlchemy needs postgresql+psycopg2://
+uri = os.getenv("DATABASE_URL")
+if os.getenv("RENDER"):               
+    if not uri:
+        raise RuntimeError("DATABASE_URL must be set on Render")
+else:
+    uri = uri or "sqlite:///ai_itinerary.db"
+
 if uri.startswith("postgres://"):
     uri = uri.replace("postgres://", "postgresql+psycopg2://", 1)
 
@@ -29,8 +36,8 @@ executor = ThreadPoolExecutor(max_workers=2)
 _pending_jobs = set() 
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "dev-secret" 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///ai_itinerary.db"
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret")
+app.config["SQLALCHEMY_DATABASE_URI"] = uri
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 csrf = CSRFProtect(app)
